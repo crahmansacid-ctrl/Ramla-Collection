@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramla Collection | Elegance & Beauty</title>
+    <style>
+        /* Modern Reset and Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c2520;
+            --accent-color: #c5a880;
+            --light-bg: #fdfbf7;
+            --text-color: #4a4a4a;
+            --whatsapp-green: #25D366;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 37, 32, 0.6), rgba(44, 37, 32, 0.6)), 
+                        url('https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        /* Main WhatsApp Button */
+        .cta-btn {
+            background-color: var(--whatsapp-green);
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            background-color: #20ba5a;
+        }
+
+        /* Product Sections */
+        .section-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-name {
+            font-size: 18px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .order-btn {
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .order-btn:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* Contact Banner */
+        .contact-banner {
+            background-color: #f0ebe1;
+            padding: 50px 20px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .contact-banner h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .nav-links { display: none; } /* Kept simple for standard mobile view */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Ramla Collection</div>
+            <nav class="nav-links">
+                <a href="#abayas">Abayas</a>
+                <a href="#creams">Creams</a>
+                <a href="#perfumes">Perfumes</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to Ramla Collection</h1>
+        <p>Premium Abayas, Luxury Perfumes & Glowing Skincare</p>
+        <a href="https://wa.me/254768248551?text=Hello%20Ramla%20Collection,%20I%20am%20interested%20in%20your%20products!" class="cta-btn" target="_blank">
+            💬 Chat on WhatsApp
+        </a>
+    </section>
+
+    <!-- Abayas Section -->
+    <section id="abayas" class="section-container">
+        <h2 class="section-title">Elegant Abayas</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=500&q=80" alt="Premium Black Abaya" class="product-img">
+                <div class="product-info">
+                    <div class="product-name">Premium Classic Black Abaya</div>
+                    <a href="https://wa.me/254768248551?text=Hello,%20I%20want%20to%20order%20the%20Premium%20Classic%20Black%20Abaya" class="order-btn" target="_blank">Order via WhatsApp</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=500&q=80" alt="Luxury Modest Wear" class="product-img">
+                <div class="product-info">
+                    <div class="product-name">Luxury Occasion Wear Abaya</div>
+                    <a href="https://wa.me/254768248551?text=Hello,%20I%20want%20to%20order%20the%20Luxury%20Occasion%20Wear%20Abaya" class="order-btn" target="_blank">Order via WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Creams Section -->
+    <section id="creams" class="section-container">
+        <h2 class="section-title">Nourishing Creams</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1608248597481-496100c8c836?auto=format&fit=crop&w=500&q=80" alt="Hydrating Body Cream" class="product-img">
+                <div class="product-info">
+                    <div class="product-name">Hydrating Glow Glow Cream</div>
+                    <a href="https://wa.me/254768248551?text=Hello,%20I%20want%20to%20order%20the%20Hydrating%20Glow%20Glow%20Cream" class="order-btn" target="_blank">Order via WhatsApp</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=500&q=80" alt="Luxury Moisturizer" class="product-img">
+                <div class="product-info">
+                    <div class="product-name">Premium Moisture Body Lotion</div>
+                    <a href="https://wa.me/254768248551?text=Hello,%20I%20want%20to%20order%20the%20Premium%20Moisture%20Body%20Lotion" class="order-btn" target="_blank">Order via WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Perfumes Section -->
+    <section id="perfumes" class="section-container">
+        <h2 class="section-title">Oud & Luxury Perfumes</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=500&q=80" alt="Luxury Oud" class="product-img">
+                <div class="product-info">
+                    <div class="product-name">Signature Royal Oud Perfume</div>
+                    <a href="https://wa.me/254768248551?text=Hello,%20I%20want%20to%20order%20the%20Signature%20Royal%20Oud%20Perfume" class="order-btn" target="_blank">Order via WhatsApp</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80" alt="Sweet Scent Perfume" class="product-img">
+                <div class="product-info">
+                    <div class="product-name">Sweet Amber Luxury Fragrance</div>
+                    <a href="https://wa.me/254768248551?text=Hello,%20I%20want%20to%20order%20the%20Sweet%20Amber%20Luxury%20Fragrance" class="order-btn" target="_blank">Order via WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Banner -->
+    <section class="contact-banner">
+        <h2>Have questions or want to see more designs?</h2>
+        <p style="margin-bottom: 20px;">Click below to chat directly with us on WhatsApp. We deliver!</p>
+        <a href="https://wa.me/254768248551?text=Hello%20Ramla%20Collection,%20I%20have%20a%20question%20about%20your%20products." class="cta-btn" target="_blank">
+            💬 Contact Us Now
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Ramla Collection. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
